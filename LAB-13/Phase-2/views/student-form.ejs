@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Student - Campus Lost & Found</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="/" class="logo">🔍 Campus Lost & Found</a>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/students" class="active">Students</a></li>
+        <li><a href="/lost-items">Lost Items</a></li>
+        <li><a href="/found-items">Found Items</a></li>
+        <% if (typeof currentStudent !== 'undefined' && currentStudent) { %>
+          <li><a href="/students/<%= currentStudent._id %>" class="user-badge" title="Logged in as <%= currentStudent.fullName %>">👤 <%= currentStudent.fullName %></a></li>
+          <li><a href="/logout">Logout</a></li>
+        <% } else { %>
+          <li><a href="/login?redirect=/students/new">Login</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="form-container">
+      <h1>Register New Student</h1>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+
+      <form action="/students" method="POST">
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" name="fullName" 
+                 value="<%= typeof fullName !== 'undefined' ? fullName : '' %>" 
+                 placeholder="e.g. John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" 
+                 value="<%= typeof email !== 'undefined' ? email : '' %>" 
+                 placeholder="e.g. john.doe@college.edu" required>
+        </div>
+
+        <div class="form-group">
+          <label for="department">Department *</label>
+          <input type="text" id="department" name="department" 
+                 value="<%= typeof department !== 'undefined' ? department : '' %>" 
+                 placeholder="e.g. Computer Science" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contactNumber">Contact Number *</label>
+          <input type="text" id="contactNumber" name="contactNumber" 
+                 value="<%= typeof contactNumber !== 'undefined' ? contactNumber : '' %>" 
+                 placeholder="e.g. 9876543210" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password *</label>
+          <input type="password" id="password" name="password"
+                 placeholder="Minimum 6 characters" minlength="6" required>
+          <p style="font-size:0.82rem; color:#64748b; margin-top:0.3rem;">Used to log in. Must be at least 6 characters.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password *</label>
+          <input type="password" id="confirmPassword" name="confirmPassword"
+                 placeholder="Re-enter your password" minlength="6" required>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Register Student</button>
+          <a href="/students" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Campus Lost & Found Management System</p>
+  </footer>
+</body>
+</html>
